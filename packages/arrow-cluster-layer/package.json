@@ -47,13 +47,13 @@
     "arrow-supercluster": "workspace:*"
   },
   "peerDependencies": {
-    "@deck.gl/core": "^9.0.0",
-    "@deck.gl/layers": "^9.0.0",
+    "@deck.gl/core": "^9.4.2",
+    "@deck.gl/layers": "^9.4.2",
     "apache-arrow": ">=14.0.0"
   },
   "devDependencies": {
-    "@deck.gl/core": "^9.1.10",
-    "@deck.gl/layers": "^9.1.10",
+    "@deck.gl/core": "^9.4.2",
+    "@deck.gl/layers": "^9.4.2",
     "apache-arrow": "^20.0.0",
     "tsdown": "^0.9.0",
     "vitest": "^3.2.1"

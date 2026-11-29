@@ -175,6 +175,11 @@ export class ArrowClusterLayer extends CompositeLayer<ArrowClusterLayerProps> {
     const positions = clusterOutput.positions;
 
     const zoom = this.context.viewport.zoom ?? 0;
+    // With billboard: false, GlobeView renders glyphs upside-down while it is
+    // in globe projection (zoom <= 12); above that it switches to Web Mercator
+    // and glyphs render upright. Verified still needed on deck.gl 9.4.2: its
+    // quad fix (#10750) only reorders vertices and does not change glyph
+    // orientation.
     const textAngle = viewType === "globe" && zoom <= 12 ? 180 : 0;
 
     const scatterLayer = new ScatterplotLayer(
@@ -258,8 +263,11 @@ export class ArrowClusterLayer extends CompositeLayer<ArrowClusterLayerProps> {
         billboard: false,
         fontSettings: { sdf: true },
         pickable: false,
+        // Requires deck.gl >= 9.4.2, where icon/text quads wind front-facing
+        // (visgl/deck.gl#10750). On older versions "back" culls every glyph.
+        // Back-face culling still hides counts on the far side of the globe.
         parameters: {
-          cullMode: "front",
+          cullMode: "back",
         },
       },
     );

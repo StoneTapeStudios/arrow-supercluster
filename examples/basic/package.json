@@ -13,9 +13,9 @@
     "preview": "npx wrangler dev"
   },
   "dependencies": {
-    "@deck.gl/core": "^9.1.10",
-    "@deck.gl/geo-layers": "^9.1.10",
-    "@deck.gl/layers": "^9.1.10",
+    "@deck.gl/core": "^9.4.2",
+    "@deck.gl/geo-layers": "^9.4.2",
+    "@deck.gl/layers": "^9.4.2",
     "apache-arrow": "^20.0.0",
     "arrow-cluster-layer": "workspace:*",
     "parquet-wasm": "^0.7.1"
