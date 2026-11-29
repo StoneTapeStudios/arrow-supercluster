@@ -259,10 +259,10 @@ export class ArrowClusterEngine {
       minLng = -180;
       maxLng = 180;
     } else if (minLng > maxLng) {
-      const eastern = this.getClusters(
-        [minLng, minLat, 180, maxLat],
-        zoom,
-        filterRange,
+      // Both halves write into the same reusable buffers, so the eastern
+      // result must be copied out before the western query overwrites it.
+      const eastern = this._copyOutput(
+        this.getClusters([minLng, minLat, 180, maxLat], zoom, filterRange),
       );
       const western = this.getClusters(
         [-180, minLat, maxLng, maxLat],
@@ -941,6 +941,17 @@ export class ArrowClusterEngine {
       ids: new Float64Array(0),
       isCluster: new Uint8Array(0),
       length: 0,
+    };
+  }
+
+  private _copyOutput(o: ClusterOutput): ClusterOutput {
+    return {
+      positions: o.positions.slice(),
+      pointCounts: o.pointCounts.slice(),
+      filteredPointCounts: o.filteredPointCounts.slice(),
+      ids: o.ids.slice(),
+      isCluster: o.isCluster.slice(),
+      length: o.length,
     };
   }
 

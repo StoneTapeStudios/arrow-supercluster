@@ -1,40 +1,10 @@
 import { describe, it, expect } from "vitest";
-import {
-  makeVector,
-  vectorFromArray,
-  Table,
-  Float64,
-  Int32,
-  Field,
-  FixedSizeList,
-} from "apache-arrow";
 import { ArrowClusterEngine } from "../src/index";
-import { buildArrowTable, generateTestPoints } from "./test-utils";
-
-/**
- * Build an Arrow Table with geometry + a numeric "value" column.
- */
-function buildTableWithRange(
-  coords: [number, number][],
-  values: number[],
-): Table {
-  const numRows = coords.length;
-
-  const childField = new Field("xy", new Float64());
-  const listType = new FixedSizeList(2, childField);
-  const geomVector = vectorFromArray(
-    coords.map(([lng, lat]) => [lng, lat]),
-    listType,
-  );
-
-  const ids = new Int32Array(numRows);
-  for (let i = 0; i < numRows; i++) ids[i] = i;
-  const idVector = makeVector(ids);
-
-  const valueVector = makeVector(new Float64Array(values));
-
-  return new Table({ geometry: geomVector, id: idVector, value: valueVector });
-}
+import {
+  buildArrowTable,
+  buildTableWithRange,
+  generateTestPoints,
+} from "./test-utils";
 
 /**
  * Brute-force count of points in a range by walking all leaves.

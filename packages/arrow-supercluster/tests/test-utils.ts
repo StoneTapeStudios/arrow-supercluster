@@ -31,6 +31,31 @@ export function buildArrowTable(coords: [number, number][]): Table {
 }
 
 /**
+ * Build an Arrow Table with geometry + a numeric "value" column.
+ */
+export function buildTableWithRange(
+  coords: [number, number][],
+  values: number[],
+): Table {
+  const numRows = coords.length;
+
+  const childField = new Field("xy", new Float64());
+  const listType = new FixedSizeList(2, childField);
+  const geomVector = vectorFromArray(
+    coords.map(([lng, lat]) => [lng, lat]),
+    listType,
+  );
+
+  const ids = new Int32Array(numRows);
+  for (let i = 0; i < numRows; i++) ids[i] = i;
+  const idVector = makeVector(ids);
+
+  const valueVector = makeVector(new Float64Array(values));
+
+  return new Table({ geometry: geomVector, id: idVector, value: valueVector });
+}
+
+/**
  * Build GeoJSON features from coordinate array (for Supercluster comparison).
  */
 export function buildGeoJSON(coords: [number, number][]): {

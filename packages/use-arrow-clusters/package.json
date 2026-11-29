@@ -3,6 +3,25 @@
   "version": "0.1.2",
   "description": "React hook wrapper for arrow-supercluster",
   "license": "ISC",
+  "keywords": [
+    "react",
+    "react-hook",
+    "hooks",
+    "supercluster",
+    "clustering",
+    "apache-arrow",
+    "geoarrow",
+    "geoparquet",
+    "geospatial",
+    "map",
+    "typed-arrays"
+  ],
+  "homepage": "https://github.com/StoneTapeStudios/arrow-supercluster/tree/main/packages/use-arrow-clusters#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/StoneTapeStudios/arrow-supercluster.git",
+    "directory": "packages/use-arrow-clusters"
+  },
   "type": "module",
   "main": "dist/index.cjs",
   "module": "dist/index.js",
