@@ -4,8 +4,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  id-token: write
-  contents: write
+  id-token: write # npm trusted publishing (OIDC); provenance is automatic
+  contents: write # push release tags
 
 jobs:
   publish:
@@ -23,15 +23,31 @@ jobs:
           cache: pnpm
           registry-url: "https://registry.npmjs.org"
 
+      - name: Ensure npm supports trusted publishing (>= 11.5.1)
+        run: npm install -g npm@^11.5.1 && npm --version
+
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm test
 
-      - name: Publish changed packages
-        run: pnpm changeset publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NPM_CONFIG_PROVENANCE: true
+      # pnpm pack rewrites workspace:* to real versions; npm publish does the OIDC exchange.
+      - name: Publish packages whose version is not on npm yet
+        run: |
+          set -euo pipefail
+          for dir in packages/*/; do
+            pkg="./${dir}package.json"
+            name=$(node -p "require('$pkg').name")
+            version=$(node -p "require('$pkg').version")
+            if [ "$(node -p "Boolean(require('$pkg').private)")" = "true" ]; then continue; fi
+            if npm view "${name}@${version}" version >/dev/null 2>&1; then
+              echo "skip ${name}@${version} (already on npm)"
+              continue
+            fi
+            (cd "$dir" && rm -f ./*.tgz && pnpm pack --pack-destination . && npm publish ./*.tgz --access public)
+            git tag "${name}@${version}"
+          done
 
-      - name: Push git tags
-        run: git push --follow-tags
+      # Lightweight tags aren't pushed by --follow-tags. The checkout fetches no tags, so only new ones go up.
+      - name: Push release tags
+        if: always() # keep tags for packages that published even if a later one failed
+        run: git push origin --tags
