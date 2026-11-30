@@ -49,6 +49,9 @@ const defaultProps: DefaultProps<ArrowClusterLayerProps> = {
   selectedColor: { type: "color", value: DEFAULT_SELECTED_COLOR },
   textOpacity: { type: "number", value: 255 },
   textLuminanceThreshold: { type: "number", value: 0.5 },
+  // Inherit TextLayer's own defaults so labels match a plain TextLayer.
+  fontFamily: TextLayer.defaultProps.fontFamily,
+  fontWeight: TextLayer.defaultProps.fontWeight,
   pointRadiusMinPixels: { type: "number", value: 10 },
   pointRadiusMaxPixels: { type: "number", value: 100 },
   selectedClusterId: null,
@@ -144,6 +147,8 @@ export class ArrowClusterLayer extends CompositeLayer<ArrowClusterLayerProps> {
       selectedColor,
       textOpacity,
       textLuminanceThreshold,
+      fontFamily,
+      fontWeight,
       pointRadiusMinPixels,
       pointRadiusMaxPixels,
       selectedClusterId,
@@ -261,6 +266,8 @@ export class ArrowClusterLayer extends CompositeLayer<ArrowClusterLayerProps> {
         getTextAnchor: "middle",
         getAlignmentBaseline: "center",
         billboard: false,
+        fontFamily,
+        fontWeight,
         fontSettings: { sdf: true },
         pickable: false,
         // Requires deck.gl >= 9.4.2, where icon/text quads wind front-facing

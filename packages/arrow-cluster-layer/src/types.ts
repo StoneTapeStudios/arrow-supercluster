@@ -1,4 +1,5 @@
 import type { CompositeLayerProps, PickingInfo } from "@deck.gl/core";
+import type { TextLayerProps } from "@deck.gl/layers";
 import type { Table, StructRowProxy } from "apache-arrow";
 import type { ClusterOutput } from "arrow-supercluster";
 
@@ -39,6 +40,10 @@ export interface ArrowClusterLayerProps extends CompositeLayerProps {
   textOpacity?: number;
   /** Luminance threshold (0–1) above which text is black, below which text is white. Defaults to 0.5. */
   textLuminanceThreshold?: number;
+  /** CSS font family for the cluster count labels. Defaults to TextLayer's `"Monaco, monospace"`. */
+  fontFamily?: TextLayerProps["fontFamily"];
+  /** CSS font weight for the cluster count labels. Defaults to TextLayer's `"normal"`. */
+  fontWeight?: TextLayerProps["fontWeight"];
   pointRadiusMinPixels?: number;
   pointRadiusMaxPixels?: number;
 
