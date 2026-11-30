@@ -16,6 +16,23 @@ const STRIDE = 6;
 const MIN_HISTOGRAM_SPAN_BINS = 4;
 
 /**
+ * Copy a `ClusterOutput` into freshly allocated typed arrays.
+ *
+ * `getClusters()` returns views into buffers that the next call overwrites.
+ * Use this to keep a result past the next query.
+ */
+export function copyClusterOutput(output: ClusterOutput): ClusterOutput {
+  return {
+    positions: output.positions.slice(),
+    pointCounts: output.pointCounts.slice(),
+    filteredPointCounts: output.filteredPointCounts.slice(),
+    ids: output.ids.slice(),
+    isCluster: output.isCluster.slice(),
+    length: output.length,
+  };
+}
+
+/**
  * Arrow-native spatial clustering engine.
  *
  * Reimplements Supercluster's algorithm to work directly with Apache Arrow
@@ -259,10 +276,10 @@ export class ArrowClusterEngine {
       minLng = -180;
       maxLng = 180;
     } else if (minLng > maxLng) {
-      const eastern = this.getClusters(
-        [minLng, minLat, 180, maxLat],
-        zoom,
-        filterRange,
+      // Both halves write into the same reusable buffers, so the eastern
+      // result must be copied out before the western query overwrites it.
+      const eastern = copyClusterOutput(
+        this.getClusters([minLng, minLat, 180, maxLat], zoom, filterRange),
       );
       const western = this.getClusters(
         [-180, minLat, maxLng, maxLat],
