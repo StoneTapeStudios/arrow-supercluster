@@ -3,7 +3,6 @@ import {
   vectorFromArray,
   Table,
   Float64,
-  Int32,
   Field,
   FixedSizeList,
 } from "apache-arrow";

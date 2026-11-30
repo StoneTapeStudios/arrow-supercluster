@@ -17,7 +17,7 @@ export function computeFillColors(
   focusedChildrenIds: Set<number> | null | undefined,
   selectedClusterId: number | null | undefined,
 ): Uint8Array {
-  const { length, ids, isCluster } = output;
+  const { length, ids } = output;
   const colors = new Uint8Array(length * 4);
 
   for (let i = 0; i < length; i++) {
