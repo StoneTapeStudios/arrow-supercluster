@@ -91,14 +91,17 @@ const layer = new ArrowClusterLayer({
 
 ### Styling
 
-| Prop                   | Type        | Default                | Description                         |
-| ---------------------- | ----------- | ---------------------- | ----------------------------------- |
-| `primaryColor`         | `ColorRGBA` | `[26, 26, 64, 200]`    | Default fill color                  |
-| `secondaryColor`       | `ColorRGBA` | `[100, 100, 200, 200]` | Focused cluster + descendants color |
-| `selectedColor`        | `ColorRGBA` | `[255, 140, 0, 230]`   | Selected cluster color              |
-| `textOpacity`          | `number`    | `255`                  | Cluster label text opacity (0-255)  |
-| `pointRadiusMinPixels` | `number`    | `10`                   | Minimum circle radius in pixels     |
-| `pointRadiusMaxPixels` | `number`    | `100`                  | Maximum circle radius in pixels     |
+| Prop                     | Type               | Default                | Description                                                           |
+| ------------------------ | ------------------ | ---------------------- | --------------------------------------------------------------------- |
+| `primaryColor`           | `ColorRGBA`        | `[26, 26, 64, 200]`    | Default fill color                                                    |
+| `secondaryColor`         | `ColorRGBA`        | `[100, 100, 200, 200]` | Focused cluster + descendants color                                   |
+| `selectedColor`          | `ColorRGBA`        | `[255, 140, 0, 230]`   | Selected cluster color                                                |
+| `textOpacity`            | `number`           | `255`                  | Cluster label text opacity (0-255)                                    |
+| `textLuminanceThreshold` | `number`           | `0.5`                  | Fill luminance (0–1) above which label text is black; below it, white |
+| `fontFamily`             | `string`           | `"Monaco, monospace"`  | CSS font family of the cluster count labels                           |
+| `fontWeight`             | `string \| number` | `"normal"`             | CSS font weight of the cluster count labels                           |
+| `pointRadiusMinPixels`   | `number`           | `10`                   | Minimum circle radius in pixels                                       |
+| `pointRadiusMaxPixels`   | `number`           | `100`                  | Maximum circle radius in pixels                                       |
 
 ### Interaction
 
@@ -110,9 +113,11 @@ const layer = new ArrowClusterLayer({
 
 ### Filtering
 
-| Prop         | Type                 | Default | Description                                                                                                                                                                    |
-| ------------ | -------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `filterMask` | `Uint8Array \| null` | `null`  | Boolean mask for filtering which points enter the cluster index. Length must equal `table.numRows`. `0` = excluded, non-zero = included. When `null`, all points are included. |
+| Prop          | Type                       | Default | Description                                                                                                                                                                                                                                                     |
+| ------------- | -------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `filterMask`  | `Uint8Array \| null`       | `null`  | Boolean mask for filtering which points enter the cluster index. Length must equal `table.numRows`. `0` = excluded, non-zero = included. When `null`, all points are included.                                                                                  |
+| `rangeColumn` | `string \| null`           | `null`  | Name of a scalar numeric column to filter by with `filterRange`. Changing it rebuilds the cluster index.                                                                                                                                                        |
+| `filterRange` | `[number, number] \| null` | `null`  | Inclusive `[min, max]` range on `rangeColumn`; has no effect unless `rangeColumn` is set. Changing it re-queries clusters without rebuilding the index. Clusters with no points in range are hidden, and circle sizes and count labels use the in-range counts. |
 
 ## Picking
 
@@ -127,6 +132,8 @@ interface ArrowClusterPickingInfo extends PickingInfo {
   rows: StructRowProxy[]; // materialized Arrow rows
 }
 ```
+
+When `filterRange` is active, `pointCount`, `arrowIndices` and `rows` cover only the cluster's in-range points.
 
 Example:
 
@@ -157,6 +164,8 @@ The layer renders two sublayers:
 
 - `ScatterplotLayer` — circles with binary attribute buffers (positions, radii, colors as typed arrays)
 - `TextLayer` — cluster count labels with SDF fonts
+
+Set the label font with the `fontFamily` and `fontWeight` props. Setting them through `_subLayerProps["clusters-text"]` no longer has any effect, because the layer now sets both on the text sublayer itself.
 
 Radius scales logarithmically with point count: `baseSize + (log(count+1) / log(total+1)) * scaleFactor`.
 
