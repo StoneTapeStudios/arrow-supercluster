@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in contributing to arrow-supercluster and arrow-cluster-layer.
+Thanks for your interest in contributing to arrow-supercluster, arrow-cluster-layer and use-arrow-clusters.
 
 ## Prerequisites
 
@@ -19,23 +19,24 @@ pnpm test
 
 ## Project structure
 
-This is a pnpm monorepo with two packages:
+This is a pnpm monorepo with three packages:
 
 - `packages/arrow-supercluster` — the clustering engine. No deck.gl dependency. Takes an Arrow Table in, outputs typed arrays.
 - `packages/arrow-cluster-layer` — a deck.gl CompositeLayer that wraps the engine. Depends on `arrow-supercluster` via `workspace:*`.
+- `packages/use-arrow-clusters` — a React hook that wraps the engine for any renderer. No deck.gl dependency. Depends on `arrow-supercluster` via `workspace:*`.
 
-Changes to the engine may affect the layer, so always run the full test suite from the root.
+Changes to the engine may affect the layer and the hook, so always run the full test suite from the root.
 
 ## Running tests
 
 ```bash
-pnpm test           # runs vitest across both packages
+pnpm test           # runs vitest across all packages
 ```
 
 ## Building
 
 ```bash
-pnpm build          # builds both packages (tsdown) in dependency order
+pnpm build          # builds all packages (tsdown) in dependency order
 ```
 
 ## Running benchmarks

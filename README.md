@@ -10,6 +10,7 @@ Monorepo for Arrow-native spatial clustering on the web.
 | ----------------------------------------------------- | ---------------------------------------------------------------------- |
 | [`arrow-supercluster`](packages/arrow-supercluster)   | Clustering engine — Supercluster reimplemented for Apache Arrow tables |
 | [`arrow-cluster-layer`](packages/arrow-cluster-layer) | deck.gl CompositeLayer for rendering clustered Arrow point data        |
+| [`use-arrow-clusters`](packages/use-arrow-clusters)   | React hook for clustering Arrow tables with any renderer               |
 
 ## Getting Started
 
@@ -67,7 +68,8 @@ The example uses [parquet-wasm](https://github.com/kylebarron/parquet-wasm) to l
 ```text
 ├── packages/
 │   ├── arrow-supercluster/      # Clustering engine (no deck.gl dependency)
-│   └── arrow-cluster-layer/     # deck.gl layer (depends on arrow-supercluster)
+│   ├── arrow-cluster-layer/     # deck.gl layer (depends on arrow-supercluster)
+│   └── use-arrow-clusters/      # React hook (depends on arrow-supercluster, no deck.gl)
 └── examples/
     └── basic/                   # Standalone demo app
 ```
