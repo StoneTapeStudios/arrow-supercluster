@@ -6,7 +6,7 @@ import {
   Field,
   Schema,
 } from "apache-arrow";
-import { ArrowClusterEngine } from "../src/index";
+import { ArrowClusterEngine, copyClusterOutput } from "../src/index";
 import { buildArrowTable, buildTableWithRange } from "./test-utils";
 
 describe("Edge Cases", () => {
@@ -190,5 +190,44 @@ describe("antimeridian", () => {
 
     expect(sortedIds(result.ids)).toEqual([1, 2]);
     expect(Array.from(result.filteredPointCounts)).toEqual([1, 1]);
+  });
+});
+
+describe("copyClusterOutput", () => {
+  it("returns arrays that survive later getClusters calls", () => {
+    const engine = new ArrowClusterEngine();
+    engine.load(
+      buildArrowTable([
+        [10, 10],
+        [20, 20],
+        [-30, -30],
+      ]),
+    );
+
+    const view = engine.getClusters([0, 0, 30, 30], 17);
+    const copy = copyClusterOutput(view);
+    const snapshot = {
+      ids: Array.from(view.ids),
+      positions: Array.from(view.positions),
+    };
+
+    // Overwrites the engine's reusable buffers, and so `view`.
+    engine.getClusters([-40, -40, -20, -20], 17);
+
+    expect(copy.length).toBe(2);
+    expect(Array.from(copy.ids)).toEqual(snapshot.ids);
+    expect(Array.from(copy.positions)).toEqual(snapshot.positions);
+    expect(Array.from(view.ids)).not.toEqual(snapshot.ids);
+  });
+
+  it("allocates arrays sized to the output, not the engine buffers", () => {
+    const engine = new ArrowClusterEngine();
+    engine.load(buildArrowTable([[10, 10]]));
+
+    const copy = copyClusterOutput(engine.getClusters([0, 0, 30, 30], 17));
+
+    expect(copy.ids.buffer.byteLength).toBe(Float64Array.BYTES_PER_ELEMENT);
+    expect(copy.positions.length).toBe(2);
+    expect(copy.isCluster.length).toBe(1);
   });
 });

@@ -92,7 +92,7 @@ Query clusters within a bounding box `[minLng, minLat, maxLng, maxLat]` at the g
 
 - `filterRange` — optional `[min, max]` inclusive numeric range. When provided, clusters whose filtered count is 0 are omitted from the output. The `filteredPointCounts` array reflects how many leaves in each cluster fall within the range.
 
-The returned arrays are views into reusable internal buffers. They're valid until the next `getClusters()` call. Copy them if you need to retain the data.
+The returned arrays are views into reusable internal buffers. They're valid until the next `getClusters()` call. Use [`copyClusterOutput`](#copyclusteroutputoutput--clusteroutput) if you need to retain the data.
 
 ### `engine.getChildren(clusterId) → ClusterOutput`
 
@@ -115,6 +115,16 @@ Decode the zoom level from an encoded cluster ID.
 ### `engine.getOriginId(clusterId) → number`
 
 Decode the origin index from an encoded cluster ID.
+
+### `copyClusterOutput(output) → ClusterOutput`
+
+Copy a `ClusterOutput` into freshly allocated typed arrays, so it stays valid after later `getClusters()` calls. The copy is sized to `output.length`, not to the engine's internal buffers.
+
+```ts
+import { copyClusterOutput } from "arrow-supercluster";
+
+const kept = copyClusterOutput(engine.getClusters(bbox, zoom));
+```
 
 ## ClusterOutput
 
