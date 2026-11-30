@@ -1,5 +1,15 @@
 # arrow-supercluster
 
+## 0.5.0
+
+### Minor Changes
+
+- 3b5e212: Export `copyClusterOutput`, which copies a `getClusters()` result into freshly allocated arrays so it stays valid after later queries.
+
+### Patch Changes
+
+- f674efd: Fix `getClusters` returning duplicated/missing points when the bbox crosses the antimeridian.
+
 ## 0.4.1
 
 ### Patch Changes

@@ -1,6 +1,6 @@
 {
   "name": "use-arrow-clusters",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "React hook wrapper for arrow-supercluster",
   "license": "ISC",
   "keywords": [

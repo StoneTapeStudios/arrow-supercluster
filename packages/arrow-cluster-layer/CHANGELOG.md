@@ -1,5 +1,17 @@
 # arrow-cluster-layer
 
+## 0.5.0
+
+### Minor Changes
+
+- 1fff10f: Fix cluster count text disappearing on deck.gl 9.4.2 by switching the text sublayer to `cullMode: "back"`; the peer dependency on `@deck.gl/core` and `@deck.gl/layers` is now `^9.4.2` (breaking for consumers on older deck.gl).
+
+### Patch Changes
+
+- Updated dependencies [f674efd]
+- Updated dependencies [3b5e212]
+  - arrow-supercluster@0.5.0
+
 ## 0.4.1
 
 ### Patch Changes
